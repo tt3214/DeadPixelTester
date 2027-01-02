@@ -22,7 +22,7 @@ namespace DeadPixelTester.UI
         private TestForm _test;
         private FlasherForm _flasher;
 
-        public MainForm() : base("Dead Pixel Tester", "Full-screen solid colours to spot dead or stuck pixels.", 500)
+        public MainForm() : base("Dead Pixel Tester", "Full-screen solid colours to spot dead or stuck pixels.", 500, true, false)
         {
             _status = NewStatusPanel();
             _status.Margin = new Padding(0, 0, 0, S(10));
@@ -87,17 +87,17 @@ namespace DeadPixelTester.UI
 
             var close = SecondaryButton("Close", 80);
             close.Click += (s, e) => Close();
-            Root.Controls.Add(ButtonRow(close));
+            Root.Controls.Add(ActionRow(new Button[0], close));
             Root.Controls.Add(FooterLabel("Version " + Version + "  ·  Changes no settings and sends nothing anywhere."));
             AcceptButton = _start;
             CancelButton = close;
+            FinishLayout();
         }
 
         private ComboBox List(int width, string name) => new ComboBox
         {
             DropDownStyle = ComboBoxStyle.DropDownList,
-            FlatStyle = Theme.IsDark ? FlatStyle.Flat : FlatStyle.Standard,
-            Width = width,
+                        Width = width,
             BackColor = Theme.InputBackground,
             ForeColor = Theme.Text,
             AccessibleName = name,

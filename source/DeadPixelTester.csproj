@@ -2,8 +2,8 @@
   <PropertyGroup>
     <AssemblyName>DeadPixelTester</AssemblyName>
     <RootNamespace>DeadPixelTester</RootNamespace>
-    <Version>1.0.0</Version>
-    <FileVersion>1.0.0.0</FileVersion>
+    <Version>1.1.0</Version>
+    <FileVersion>1.1.0.0</FileVersion>
     <Product>Dead Pixel Tester</Product>
     <Description>Full-screen solid colours to find dead or stuck pixels on any monitor.</Description>
   </PropertyGroup>
